@@ -1,0 +1,34 @@
+
+from app.app import app
+
+
+def test_home():
+    with app.test_client() as client:
+        response = client.get("/")
+
+        assert response.status_code == 200
+        assert response.get_json()["application"] == "floci-devops-app"
+
+
+def test_health():
+    with app.test_client() as client:
+        response = client.get("/health")
+
+        assert response.status_code == 200
+        assert response.get_json()["status"] == "healthy"
+
+
+def test_version():
+    with app.test_client() as client:
+        response = client.get("/version")
+
+        assert response.status_code == 200
+        assert response.get_json()["version"] == "1.0.0"
+
+
+def test_invalid_endpoint():
+    with app.test_client() as client:
+        response = client.get("/invalid")
+
+        assert response.status_code == 404
+
